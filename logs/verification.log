@@ -1,0 +1,82 @@
+2025-10-01 14:10:27,307 - src.api.app - INFO - Logging configured with level: INFO
+2025-10-01 14:10:27,318 - src.api.app - INFO - Logging configured with level: INFO
+2025-10-01 14:10:27,325 - __main__ - INFO - Starting Fiber Photo Verification Bot in development mode
+2025-10-01 14:10:27,376 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.20.10.2:5000
+2025-10-01 14:10:27,376 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-10-01 14:10:27,378 - werkzeug - INFO -  * Restarting with stat
+2025-10-01 14:10:30,048 - src.api.app - INFO - Logging configured with level: INFO
+2025-10-01 14:10:30,068 - src.api.app - INFO - Logging configured with level: INFO
+2025-10-01 14:10:30,081 - __main__ - INFO - Starting Fiber Photo Verification Bot in development mode
+2025-10-01 14:10:30,140 - werkzeug - WARNING -  * Debugger is active!
+2025-10-01 14:10:30,430 - werkzeug - INFO -  * Debugger PIN: 792-073-453
+2025-10-01 14:11:03,680 - werkzeug - INFO - 127.0.0.1 - - [01/Oct/2025 14:11:03] "GET /health HTTP/1.1" 200 -
+2025-10-01 14:11:31,098 - src.api.routes - ERROR - Error getting stats: 'completed_installations'
+2025-10-01 14:11:31,099 - werkzeug - INFO - 127.0.0.1 - - [01/Oct/2025 14:11:31] "[35m[1mGET /stats HTTP/1.1[0m" 500 -
+2025-10-01 14:38:17,294 - werkzeug - INFO - 127.0.0.1 - - [01/Oct/2025 14:38:17] "GET /health HTTP/1.1" 200 -
+2025-10-01 14:52:38,447 - src.api.routes - INFO - WhatsApp webhook: from=whatsapp:+27821234567, body=START..., media=False
+2025-10-01 14:52:38,448 - src.bot.bot - INFO - Processing message from +27821234567: START...
+2025-10-01 14:52:38,448 - src.storage.sessions - INFO - Created new session for +27821234567
+2025-10-01 14:52:38,450 - src.bot.bot - INFO - Started new installation for +27821234567: JOB_20251001_145238_27821234567
+2025-10-01 14:52:38,451 - werkzeug - INFO - 127.0.0.1 - - [01/Oct/2025 14:52:38] "POST /webhook HTTP/1.1" 200 -
+2025-10-01 14:52:38,464 - src.api.routes - INFO - WhatsApp webhook: from=whatsapp:+27821234567, body=1..., media=True
+2025-10-01 14:52:38,464 - src.bot.bot - INFO - Processing message from +27821234567: 1...
+2025-10-01 14:52:39,473 - src.bot.handlers - ERROR - Failed to get media URL: 404
+2025-10-01 14:52:39,478 - werkzeug - INFO - 127.0.0.1 - - [01/Oct/2025 14:52:39] "POST /webhook HTTP/1.1" 200 -
+2025-10-02 08:56:42,637 - src.api.app - INFO - Logging configured with level: INFO
+2025-10-02 08:56:42,641 - src.api.app - INFO - Logging configured with level: INFO
+2025-10-02 08:56:42,643 - __main__ - INFO - Starting Fiber Photo Verification Bot in development mode
+2025-10-02 08:56:42,658 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.20.10.2:5000
+2025-10-02 08:56:42,658 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-10-02 08:56:42,664 - werkzeug - INFO -  * Restarting with watchdog (inotify)
+2025-10-02 08:56:43,739 - src.api.app - INFO - Logging configured with level: INFO
+2025-10-02 08:56:43,745 - src.api.app - INFO - Logging configured with level: INFO
+2025-10-02 08:56:43,749 - __main__ - INFO - Starting Fiber Photo Verification Bot in development mode
+2025-10-02 08:56:43,770 - werkzeug - WARNING -  * Debugger is active!
+2025-10-02 08:56:43,771 - werkzeug - INFO -  * Debugger PIN: 614-897-624
+2025-10-02 08:59:30,054 - src.api.routes - INFO - WhatsApp webhook: from=whatsapp:+27821234567, body=START..., media=False
+2025-10-02 08:59:30,055 - src.storage.sessions - INFO - Loaded 1 sessions from file
+2025-10-02 08:59:30,194 - src.bot.bot - INFO - Processing message from +27821234567: START...
+2025-10-02 08:59:30,197 - src.bot.bot - INFO - Started new installation for +27821234567: JOB_20251001_145238_27821234567
+2025-10-02 08:59:30,200 - werkzeug - INFO - 127.0.0.1 - - [02/Oct/2025 08:59:30] "POST /webhook HTTP/1.1" 200 -
+2025-10-02 08:59:30,210 - src.api.routes - INFO - WhatsApp webhook: from=whatsapp:+27821234567, body=1..., media=True
+2025-10-02 08:59:30,210 - src.bot.bot - INFO - Processing message from +27821234567: 1...
+2025-10-02 08:59:32,163 - src.bot.handlers - ERROR - Failed to get media URL: 404
+2025-10-02 08:59:32,169 - werkzeug - INFO - 127.0.0.1 - - [02/Oct/2025 08:59:32] "POST /webhook HTTP/1.1" 200 -
+2025-10-02 09:02:00,964 - werkzeug - INFO - 127.0.0.1 - - [02/Oct/2025 09:02:00] "GET /health HTTP/1.1" 200 -
+2025-10-02 09:03:40,548 - werkzeug - INFO - 127.0.0.1 - - [02/Oct/2025 09:03:40] "GET / HTTP/1.1" 200 -
+2025-10-02 09:03:40,602 - werkzeug - INFO - 127.0.0.1 - - [02/Oct/2025 09:03:40] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-10-02 09:12:34,713 - src.api.routes - INFO - WhatsApp webhook: from=whatsapp:+27821234567, body=START..., media=False
+2025-10-02 09:12:34,714 - src.bot.bot - INFO - Processing message from +27821234567: START...
+2025-10-02 09:12:34,717 - src.bot.bot - INFO - Started new installation for +27821234567: JOB_20251001_145238_27821234567
+2025-10-02 09:12:34,718 - werkzeug - INFO - 127.0.0.1 - - [02/Oct/2025 09:12:34] "POST /webhook HTTP/1.1" 200 -
+2025-10-02 09:12:34,727 - src.api.routes - INFO - WhatsApp webhook: from=whatsapp:+27821234567, body=1..., media=True
+2025-10-02 09:12:34,727 - src.bot.bot - INFO - Processing message from +27821234567: 1...
+2025-10-02 09:12:36,652 - src.bot.handlers - ERROR - Failed to get media URL: 404
+2025-10-02 09:12:36,655 - werkzeug - INFO - 127.0.0.1 - - [02/Oct/2025 09:12:36] "POST /webhook HTTP/1.1" 200 -
+2025-10-02 14:47:02,512 - werkzeug - INFO -  * Detected change in '/home/louisdup/VF/Apps/fotos check/test_web_interface.py.tmp.711937.1759409222509', reloading
+2025-10-02 14:47:03,294 - werkzeug - INFO -  * Restarting with watchdog (inotify)
+2025-10-02 14:47:04,840 - src.api.app - INFO - Logging configured with level: INFO
+2025-10-02 14:47:04,846 - src.api.app - INFO - Logging configured with level: INFO
+2025-10-02 14:47:04,850 - __main__ - INFO - Starting Fiber Photo Verification Bot in development mode
+2025-10-02 14:47:04,871 - werkzeug - WARNING -  * Debugger is active!
+2025-10-02 14:47:04,872 - werkzeug - INFO -  * Debugger PIN: 614-897-624
+2025-10-02 15:22:35,919 - werkzeug - INFO -  * Detected change in '/home/louisdup/VF/Apps/fotos check/test_web_interface.py.tmp.785832.1759411355913', reloading
+2025-10-02 15:22:36,371 - werkzeug - INFO -  * Restarting with watchdog (inotify)
+2025-10-02 15:22:38,164 - src.api.app - INFO - Logging configured with level: INFO
+2025-10-02 15:22:38,171 - src.api.app - INFO - Logging configured with level: INFO
+2025-10-02 15:22:38,175 - __main__ - INFO - Starting Fiber Photo Verification Bot in development mode
+2025-10-02 15:22:38,198 - werkzeug - WARNING -  * Debugger is active!
+2025-10-02 15:22:38,199 - werkzeug - INFO -  * Debugger PIN: 614-897-624
+2025-10-02 15:38:32,559 - werkzeug - INFO -  * Detected change in '/home/louisdup/VF/Apps/fotos check/test_web_interface.py.tmp.785832.1759412312555', reloading
+2025-10-02 15:38:33,389 - werkzeug - INFO -  * Restarting with watchdog (inotify)
+2025-10-02 15:38:35,221 - src.api.app - INFO - Logging configured with level: INFO
+2025-10-02 15:38:35,233 - src.api.app - INFO - Logging configured with level: INFO
+2025-10-02 15:38:35,241 - __main__ - INFO - Starting Fiber Photo Verification Bot in development mode
+2025-10-02 15:38:35,274 - werkzeug - WARNING -  * Debugger is active!
+2025-10-02 15:38:35,275 - werkzeug - INFO -  * Debugger PIN: 614-897-624
