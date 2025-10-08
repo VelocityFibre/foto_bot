@@ -6,7 +6,386 @@
     "current_step": 1,
     "completed_steps": {},
     "session_start": "2025-10-02T15:44:55.160911",
-    "last_activity": "2025-10-02T17:20:08.291224",
-    "status": "active"
+    "last_activity": "2025-10-06T09:16:25.630922",
+    "status": "abandoned",
+    "dr_number": null,
+    "location_verified": false,
+    "location_data": {},
+    "installations": {},
+    "current_dr": null,
+    "awaiting_dr_input": true
+  },
+  "+ 27640412391": {
+    "agent_id": " 27640412391",
+    "phone_number": "+ 27640412391",
+    "current_job_id": "JOB_20251008_104702_ 27640412391",
+    "current_step": 1,
+    "completed_steps": {},
+    "session_start": "2025-10-08T10:47:02.056019",
+    "last_activity": "2025-10-08T10:52:55.394218",
+    "status": "active",
+    "dr_number": "DR0000005",
+    "location_verified": true,
+    "location_data": {
+      "skipped": true,
+      "timestamp": "2025-10-08T10:52:55.394169"
+    },
+    "installations": {},
+    "current_dr": null,
+    "awaiting_dr_input": true
+  },
+  "+27640412391": {
+    "agent_id": "27640412391",
+    "phone_number": "+27640412391",
+    "current_job_id": "JOB_20251008_133739_27640412391_DR0000001",
+    "current_step": 7,
+    "completed_steps": {
+      "1": "SKIPPED_FOR_TESTING",
+      "2": "SKIPPED_FOR_TESTING",
+      "3": "SKIPPED_FOR_TESTING",
+      "4": "SKIPPED_FOR_TESTING",
+      "5": "SKIPPED_FOR_TESTING",
+      "6": "SKIPPED_FOR_TESTING"
+    },
+    "session_start": "2025-10-08T10:48:35.211402",
+    "last_activity": "2025-10-08T13:44:35.569806",
+    "status": "active",
+    "dr_number": "DR0000001",
+    "location_verified": true,
+    "location_data": {
+      "skipped": true,
+      "timestamp": "2025-10-08T13:37:49.111171"
+    },
+    "installations": {},
+    "current_dr": "DR0000001",
+    "awaiting_dr_input": false
+  },
+  "+27123456789": {
+    "agent_id": "27123456789",
+    "phone_number": "+27123456789",
+    "current_job_id": "JOB_20251008_093930_27123456789",
+    "current_step": 1,
+    "completed_steps": {},
+    "session_start": "2025-10-08T09:39:30.411422",
+    "last_activity": "2025-10-08T09:39:30.546935",
+    "status": "active",
+    "dr_number": null,
+    "location_verified": false,
+    "location_data": {},
+    "installations": {},
+    "current_dr": null,
+    "awaiting_dr_input": true
+  },
+  "+27999888777": {
+    "agent_id": "27999888777",
+    "phone_number": "+27999888777",
+    "current_job_id": "JOB_20251008_093930_27999888777",
+    "current_step": 2,
+    "completed_steps": {
+      "1": "test_photo.jpg"
+    },
+    "session_start": "2025-10-08T09:39:30.811143",
+    "last_activity": "2025-10-08T09:39:31.075183",
+    "status": "active",
+    "dr_number": null,
+    "location_verified": false,
+    "location_data": {},
+    "installations": {},
+    "current_dr": null,
+    "awaiting_dr_input": true
+  },
+  "+ 27123456789": {
+    "agent_id": " 27123456789",
+    "phone_number": "+ 27123456789",
+    "current_job_id": "JOB_20251008_095527_ 27123456789",
+    "current_step": 1,
+    "completed_steps": {},
+    "session_start": "2025-10-08T09:55:27.043414",
+    "last_activity": "2025-10-08T09:55:27.179155",
+    "status": "active",
+    "dr_number": null,
+    "location_verified": false,
+    "location_data": {},
+    "installations": {},
+    "current_dr": null,
+    "awaiting_dr_input": true
+  },
+  "+ 27999999999": {
+    "agent_id": " 27999999999",
+    "phone_number": "+ 27999999999",
+    "current_job_id": "JOB_20251008_102733_ 27999999999",
+    "current_step": -1,
+    "completed_steps": {},
+    "session_start": "2025-10-08T10:27:33.418963",
+    "last_activity": "2025-10-08T10:27:47.830789",
+    "status": "active",
+    "dr_number": "DR0123456",
+    "location_verified": false,
+    "location_data": {},
+    "installations": {},
+    "current_dr": null,
+    "awaiting_dr_input": true
+  },
+  "+1234567890": {
+    "agent_id": "1234567890",
+    "phone_number": "+1234567890",
+    "current_job_id": "JOB_20251008_113859_1234567890_DR1234567",
+    "current_step": -1,
+    "completed_steps": {},
+    "session_start": "2025-10-08T11:38:45.039352",
+    "last_activity": "2025-10-08T11:38:59.463776",
+    "status": "active",
+    "dr_number": "DR1234567",
+    "location_verified": false,
+    "location_data": {},
+    "installations": {},
+    "current_dr": "DR1234567",
+    "awaiting_dr_input": false
+  },
+  "+9876543210": {
+    "agent_id": "9876543210",
+    "phone_number": "+9876543210",
+    "current_job_id": "JOB_20251008_114354_9876543210_DR1111111",
+    "current_step": -1,
+    "completed_steps": {},
+    "session_start": "2025-10-08T11:43:54.399220",
+    "last_activity": "2025-10-08T11:43:54.911851",
+    "status": "active",
+    "dr_number": "DR1111111",
+    "location_verified": false,
+    "location_data": {},
+    "installations": {},
+    "current_dr": "DR1111111",
+    "awaiting_dr_input": false
+  },
+  "+test123": {
+    "agent_id": "test123",
+    "phone_number": "+test123",
+    "current_job_id": "JOB_20251008_114409_test123_DR2222222",
+    "current_step": -1,
+    "completed_steps": {},
+    "session_start": "2025-10-08T11:44:08.855603",
+    "last_activity": "2025-10-08T11:44:09.239570",
+    "status": "active",
+    "dr_number": "DR2222222",
+    "location_verified": false,
+    "location_data": {},
+    "installations": {},
+    "current_dr": "DR2222222",
+    "awaiting_dr_input": false
+  },
+  "+fix_test": {
+    "agent_id": "fix_test",
+    "phone_number": "+fix_test",
+    "current_job_id": "JOB_20251008_114514_fix_test_DR1111111",
+    "current_step": -1,
+    "completed_steps": {},
+    "session_start": "2025-10-08T11:45:14.391644",
+    "last_activity": "2025-10-08T11:45:14.903546",
+    "status": "active",
+    "dr_number": "DR1111111",
+    "location_verified": false,
+    "location_data": {},
+    "installations": {
+      "DR1111111": {
+        "job_id": "JOB_20251008_114514_fix_test_DR1111111",
+        "current_step": -1,
+        "completed_steps": {},
+        "dr_number": "DR1111111",
+        "location_verified": false,
+        "location_data": {},
+        "status": "active",
+        "last_activity": "2025-10-08T11:45:14.776589"
+      },
+      "DR2222222": {
+        "job_id": "JOB_20251008_114514_fix_test_DR2222222",
+        "current_step": -1,
+        "completed_steps": {},
+        "dr_number": "DR2222222",
+        "location_verified": false,
+        "location_data": {},
+        "status": "active",
+        "last_activity": "2025-10-08T11:45:14.903507"
+      }
+    },
+    "current_dr": "DR1111111",
+    "awaiting_dr_input": false
+  },
+  "+final_test": {
+    "agent_id": "final_test",
+    "phone_number": "+final_test",
+    "current_job_id": "JOB_20251008_114536_final_test_DR004007",
+    "current_step": -1,
+    "completed_steps": {},
+    "session_start": "2025-10-08T11:45:34.592172",
+    "last_activity": "2025-10-08T11:45:36.560245",
+    "status": "active",
+    "dr_number": "DR004007",
+    "location_verified": false,
+    "location_data": {},
+    "installations": {
+      "DR1001001": {
+        "job_id": "JOB_20251008_114535_final_test_DR1001001",
+        "current_step": 1,
+        "completed_steps": {},
+        "dr_number": "DR1001001",
+        "location_verified": true,
+        "location_data": {
+          "skipped": true,
+          "timestamp": "2025-10-08T11:45:35.535717"
+        },
+        "status": "active",
+        "last_activity": "2025-10-08T11:45:35.663642"
+      },
+      "DR2002002": {
+        "job_id": "JOB_20251008_114535_final_test_DR2002002",
+        "current_step": -1,
+        "completed_steps": {},
+        "dr_number": "DR2002002",
+        "location_verified": false,
+        "location_data": {},
+        "status": "active",
+        "last_activity": "2025-10-08T11:45:35.271227"
+      },
+      "DR3003003": {
+        "job_id": "JOB_20251008_114535_final_test_DR3003003",
+        "current_step": -1,
+        "completed_steps": {},
+        "dr_number": "DR3003003",
+        "location_verified": false,
+        "location_data": {},
+        "status": "active",
+        "last_activity": "2025-10-08T11:45:35.399774"
+      },
+      "DR004000": {
+        "job_id": "JOB_20251008_114535_final_test_DR004000",
+        "current_step": -1,
+        "completed_steps": {},
+        "dr_number": "DR004000",
+        "location_verified": false,
+        "location_data": {},
+        "status": "active",
+        "last_activity": "2025-10-08T11:45:35.791282"
+      },
+      "DR004001": {
+        "job_id": "JOB_20251008_114535_final_test_DR004001",
+        "current_step": -1,
+        "completed_steps": {},
+        "dr_number": "DR004001",
+        "location_verified": false,
+        "location_data": {},
+        "status": "active",
+        "last_activity": "2025-10-08T11:45:35.919495"
+      },
+      "DR004002": {
+        "job_id": "JOB_20251008_114535_final_test_DR004002",
+        "current_step": -1,
+        "completed_steps": {},
+        "dr_number": "DR004002",
+        "location_verified": false,
+        "location_data": {},
+        "status": "active",
+        "last_activity": "2025-10-08T11:45:36.047564"
+      },
+      "DR004003": {
+        "job_id": "JOB_20251008_114536_final_test_DR004003",
+        "current_step": -1,
+        "completed_steps": {},
+        "dr_number": "DR004003",
+        "location_verified": false,
+        "location_data": {},
+        "status": "active",
+        "last_activity": "2025-10-08T11:45:36.175574"
+      },
+      "DR004004": {
+        "job_id": "JOB_20251008_114536_final_test_DR004004",
+        "current_step": -1,
+        "completed_steps": {},
+        "dr_number": "DR004004",
+        "location_verified": false,
+        "location_data": {},
+        "status": "active",
+        "last_activity": "2025-10-08T11:45:36.303442"
+      },
+      "DR004005": {
+        "job_id": "JOB_20251008_114536_final_test_DR004005",
+        "current_step": -1,
+        "completed_steps": {},
+        "dr_number": "DR004005",
+        "location_verified": false,
+        "location_data": {},
+        "status": "active",
+        "last_activity": "2025-10-08T11:45:36.431453"
+      },
+      "DR004006": {
+        "job_id": "JOB_20251008_114536_final_test_DR004006",
+        "current_step": -1,
+        "completed_steps": {},
+        "dr_number": "DR004006",
+        "location_verified": false,
+        "location_data": {},
+        "status": "active",
+        "last_activity": "2025-10-08T11:45:36.560154"
+      }
+    },
+    "current_dr": "DR004007",
+    "awaiting_dr_input": false
+  },
+  "+testfix": {
+    "agent_id": "testfix",
+    "phone_number": "+testfix",
+    "current_job_id": "JOB_20251008_115749_testfix_DR9999999",
+    "current_step": 1,
+    "completed_steps": {},
+    "session_start": "2025-10-08T11:57:48.895309",
+    "last_activity": "2025-10-08T11:57:49.279837",
+    "status": "active",
+    "dr_number": "DR9999999",
+    "location_verified": true,
+    "location_data": {
+      "skipped": true,
+      "timestamp": "2025-10-08T11:57:49.279714"
+    },
+    "installations": {},
+    "current_dr": "DR9999999",
+    "awaiting_dr_input": false
+  },
+  "+step_test": {
+    "agent_id": "step_test",
+    "phone_number": "+step_test",
+    "current_job_id": "JOB_20251008_133546_step_test_DR0000009",
+    "current_step": 1,
+    "completed_steps": {},
+    "session_start": "2025-10-08T13:35:45.803688",
+    "last_activity": "2025-10-08T13:35:46.211091",
+    "status": "active",
+    "dr_number": "DR0000009",
+    "location_verified": true,
+    "location_data": {
+      "skipped": true,
+      "timestamp": "2025-10-08T13:35:46.210975"
+    },
+    "installations": {},
+    "current_dr": "DR0000009",
+    "awaiting_dr_input": false
+  },
+  "+clear_test": {
+    "agent_id": "clear_test",
+    "phone_number": "+clear_test",
+    "current_job_id": "JOB_20251008_142450_clear_test_DR0000015",
+    "current_step": 1,
+    "completed_steps": {},
+    "session_start": "2025-10-08T14:24:49.922964",
+    "last_activity": "2025-10-08T14:24:50.331146",
+    "status": "active",
+    "dr_number": "DR0000015",
+    "location_verified": true,
+    "location_data": {
+      "skipped": true,
+      "timestamp": "2025-10-08T14:24:50.331022"
+    },
+    "installations": {},
+    "current_dr": "DR0000015",
+    "awaiting_dr_input": false
   }
 }

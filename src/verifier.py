@@ -61,26 +61,24 @@ class FiberInstallationVerifier:
 
         Args:
             image_path: Path to photo file
-            step_number: Installation step number (1-14)
+            step_number: Installation step number (1-12)
 
         Returns:
             VerificationResult with detailed analysis
         """
         step_keys = {
             1: "step1_frontage",
-            2: "step2_wall_before",
-            3: "step3_cable_span",
-            4: "step4_entry_outside",
-            5: "step5_entry_inside",
-            6: "step6_ont_connection",
-            7: "step7_patched_labelled",
-            8: "step8_work_area_complete",
-            9: "step9_ont_barcode",
-            10: "step10_mini_ups",
-            11: "step11_powermeter_reading",
-            12: "step12_powermeter_ont",
-            13: "step13_active_light",
-            14: "step14_customer_signature"
+            2: "step2_cable_span",
+            3: "step3_entry_outside_closeup",
+            4: "step4_entry_inside",
+            5: "step5_wall_before",
+            6: "step6_fiber_to_ont",
+            7: "step7_powermeter_ont",
+            8: "step8_ont_barcode",
+            9: "step9_mini_ups",
+            10: "step10_work_area_complete",
+            11: "step11_active_light",
+            12: "step12_customer_signature"
         }
         step_key = step_keys.get(step_number)
 
@@ -92,7 +90,7 @@ class FiberInstallationVerifier:
                 score=0,
                 issues=[f"Invalid step number: {step_number}"],
                 confidence=1.0,
-                recommendation="Please use a valid step number (1-14)"
+                recommendation="Please use a valid step number (1-12)"
             )
 
         try:
@@ -189,20 +187,18 @@ class FiberInstallationVerifier:
     def _get_step_name(self, step_number: int) -> str:
         """Get human-readable step name"""
         step_names = {
-            1: "Property Frontage",
-            2: "Location on Wall (Before Install)",
-            3: "Outside Cable Span",
-            4: "Home Entry Point - Outside",
-            5: "Home Entry Point - Inside",
-            6: "Fibre Entry to ONT",
-            7: "Patched & Labelled Drop",
-            8: "Overall Work Area After Completion",
-            9: "ONT Barcode",
-            10: "Mini-UPS Serial Number",
-            11: "Powermeter Reading (Drop/Feeder)",
-            12: "Powermeter at ONT (Before Activation)",
-            13: "Active Broadband Light",
-            14: "Customer Signature"
+            1: "House Photo",
+            2: "Cable from Pole to House",
+            3: "Cable Entry Point (Outside)",
+            4: "Cable Entry Point (Inside)",
+            5: "Wall for Installation",
+            6: "Back of White Box (After Install)",
+            7: "Power Meter Reading",
+            8: "White Box Barcode",
+            9: "Battery Backup Serial Number",
+            10: "Final Installation Photo",
+            11: "Green Lights On",
+            12: "Customer Signature"
         }
         return step_names.get(step_number, f"Step {step_number}")
 
@@ -241,20 +237,20 @@ class FiberInstallationVerifier:
 
         # Calculate overall metrics
         average_score = total_score / max(verified_count, 1) if verified_count > 0 else 0
-        completion_rate = len(photos) / 14 * 100
+        completion_rate = len(photos) / 12 * 100  # Updated to 12 steps
         passed_steps = sum(1 for r in results.values() if r.passed)
 
         # Determine overall status
         status = "PASS" if (
             average_score >= Config.PASSING_SCORE_THRESHOLD and
             completion_rate >= Config.PASSING_COMPLETION_RATE * 100 and
-            passed_steps >= 12  # At least 12 steps must pass
+            passed_steps >= 10  # At least 10 out of 12 steps must pass
         ) else "FAIL"
 
         return {
             "overall_score": round(average_score, 1),
             "completion_rate": round(completion_rate, 1),
-            "total_steps": 14,
+            "total_steps": 12,  # Updated to 12 steps
             "submitted_steps": len(photos),
             "passed_steps": passed_steps,
             "verified_steps": verified_count,

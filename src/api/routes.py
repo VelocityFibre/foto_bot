@@ -187,3 +187,65 @@ def register_routes(app: Flask):
         except Exception as e:
             logger.error(f"Error getting config: {e}")
             return jsonify({"error": str(e)}), 500
+
+    @app.route('/admin/strictness', methods=['GET', 'POST'])
+    def admin_strictness():
+        """Admin endpoint to view/adjust AI strictness settings"""
+        if Config.FLASK_ENV != 'development':
+            return jsonify({"error": "Admin endpoint only available in development"}), 403
+        
+        if request.method == 'GET':
+            # Return current strictness settings
+            return jsonify({
+                "current_settings": {
+                    "passing_score_threshold": Config.PASSING_SCORE_THRESHOLD,
+                    "passing_completion_rate": Config.PASSING_COMPLETION_RATE,
+                    "minimum_passed_steps": 10,  # Currently hardcoded
+                    "total_steps": 12
+                },
+                "description": {
+                    "passing_score_threshold": "Minimum score (0-10) for individual photos to pass",
+                    "passing_completion_rate": "Minimum percentage (0-1) of steps that must be completed",
+                    "minimum_passed_steps": "Minimum number of steps that must pass for overall approval"
+                },
+                "recommendations": {
+                    "strict": {"passing_score_threshold": 9, "description": "Very strict - only excellent photos pass"},
+                    "standard": {"passing_score_threshold": 8, "description": "Standard quality - good photos pass"},
+                    "lenient": {"passing_score_threshold": 7, "description": "More lenient - acceptable photos pass"},
+                    "testing": {"passing_score_threshold": 5, "description": "Testing mode - most photos pass"}
+                }
+            })
+        
+        elif request.method == 'POST':
+            try:
+                # Update strictness settings
+                data = request.get_json()
+                
+                if 'passing_score_threshold' in data:
+                    new_threshold = float(data['passing_score_threshold'])
+                    if 0 <= new_threshold <= 10:
+                        Config.PASSING_SCORE_THRESHOLD = new_threshold
+                        logger.info(f"Updated passing score threshold to {new_threshold}")
+                    else:
+                        return jsonify({"error": "passing_score_threshold must be between 0 and 10"}), 400
+                
+                if 'passing_completion_rate' in data:
+                    new_rate = float(data['passing_completion_rate'])
+                    if 0 <= new_rate <= 1:
+                        Config.PASSING_COMPLETION_RATE = new_rate
+                        logger.info(f"Updated passing completion rate to {new_rate}")
+                    else:
+                        return jsonify({"error": "passing_completion_rate must be between 0 and 1"}), 400
+                
+                return jsonify({
+                    "success": True,
+                    "updated_settings": {
+                        "passing_score_threshold": Config.PASSING_SCORE_THRESHOLD,
+                        "passing_completion_rate": Config.PASSING_COMPLETION_RATE
+                    },
+                    "message": "Strictness settings updated successfully"
+                })
+                
+            except Exception as e:
+                logger.error(f"Error updating strictness settings: {e}")
+                return jsonify({"error": str(e)}), 500

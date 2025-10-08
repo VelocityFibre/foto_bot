@@ -72,4 +72,6 @@ ngrok
 *.tar.gz
 
 # Test outputs
-test_outputs/
+test_outputs/.env
+logs/verification.log
+TWILIO_CREDENTIALS.md

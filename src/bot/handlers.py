@@ -16,53 +16,38 @@ class MessageHandler:
         self.twilio_account_sid = Config.TWILIO_ACCOUNT_SID
         self.twilio_auth_token = Config.TWILIO_AUTH_TOKEN
 
-    def download_photo(self, media_id: str, job_id: str) -> Optional[str]:
+    def download_photo(self, media_url: str, job_id: str) -> Optional[str]:
         """
         Download photo from Twilio media URL
 
         Args:
-            media_id: Twilio media ID
+            media_url: Direct URL to media content from Twilio
             job_id: Installation job ID for file naming
 
         Returns:
             Path to downloaded photo file or None if failed
         """
         try:
-            # Get media URL from Twilio
-            media_url = f"https://api.twilio.com/2010-04-01/Accounts/{self.twilio_account_sid}/Messages/{media_id}/Media.json"
+            # Extract media ID from URL for filename
+            media_id = media_url.split('/')[-1].split('.')[0]
 
-            response = requests.get(
-                media_url,
-                auth=(self.twilio_account_sid, self.twilio_auth_token),
-                timeout=30
-            )
-
-            if response.status_code != 200:
-                logger.error(f"Failed to get media URL: {response.status_code}")
-                return None
-
-            media_data = response.json()
-            if not media_data.get('media_list'):
-                logger.error("No media in response")
-                return None
-
-            # Download the actual media content
-            media_content_url = media_data['media_list'][0]['uri']
+            # Download the media content directly from the provided URL
             media_response = requests.get(
-                media_content_url,
+                media_url,
                 auth=(self.twilio_account_sid, self.twilio_auth_token),
                 timeout=30
             )
 
             if media_response.status_code != 200:
                 logger.error(f"Failed to download media: {media_response.status_code}")
+                logger.error(f"Media URL: {media_url}")
                 return None
 
             # Save photo to appropriate directory
             return self._save_photo(media_response.content, job_id, media_id)
 
         except Exception as e:
-            logger.error(f"Error downloading photo {media_id}: {e}")
+            logger.error(f"Error downloading photo from {media_url}: {e}")
             return None
 
     def _save_photo(self, photo_content: bytes, job_id: str, media_id: str) -> Optional[str]:
