@@ -43,7 +43,6 @@ INSTALLATION_STEP_PROMPTS = {
     - Close-up view of pigtail screw or duct entry point
     - Entry point clearly visible on exterior wall/roof
     - Weather-proofing measures visible if installed
-    - Connection details clearly documented
 
     Respond in JSON format only:
     {
@@ -62,8 +61,6 @@ INSTALLATION_STEP_PROMPTS = {
     - Cable entry point clearly visible from inside
     - Internal cable routing properly implemented
     - Wall penetration properly sealed from inside
-    - Entry point from outside into house documented
-    - Clean and professional internal installation
 
     Respond in JSON format only:
     {
@@ -124,7 +121,6 @@ INSTALLATION_STEP_PROMPTS = {
     - Reading visible and stable on display
     - Connection points secure and properly fitted
     - Signal levels within acceptable technical range
-    - Pre-activation measurements recorded
 
     Respond in JSON format only:
     {
@@ -144,7 +140,6 @@ INSTALLATION_STEP_PROMPTS = {
     - Barcode/QR code readable and in focus
     - Serial number label clearly visible and readable
     - Model information identifiable
-    - Equipment labels properly documented
 
     Respond in JSON format only:
     {
@@ -164,7 +159,6 @@ INSTALLATION_STEP_PROMPTS = {
     - Serial number label clearly readable
     - Device properly connected to power and ONT
     - Power indicators visible and functional
-    - Installation follows manufacturer guidelines
 
     Respond in JSON format only:
     {
@@ -223,11 +217,8 @@ INSTALLATION_STEP_PROMPTS = {
     You are a fiber installation quality expert. Analyze this customer signature photo for Step 12.
 
     Verification criteria:
-    - Signed document clearly visible and readable
+    - Digital signature clearly visible and readable
     - Customer signature clearly present and legible
-    - Date visible and current/accurate
-    - Document properly filled out with required information
-    - Customer acceptance clearly documented
 
     Respond in JSON format only:
     {
@@ -269,5 +260,5 @@ STEP_REQUIREMENTS = {
     9: "📸 Take a photo of the BATTERY BACKUP (Gizzu) showing the serial number sticker.",
     10: "📸 Take a FINAL photo showing the completed installation - white box, cables, and power outlet all tidy.",
     11: "📸 Take a photo of the white box with GREEN LIGHTS on + Fibertime sticker + Drop number visible.",
-    12: "📸 Take a photo of the customer's SIGNATURE on the completion form."
+    12: "📸 Take a photo of the client's DIGITAL SIGNATURE."
 }

@@ -162,7 +162,7 @@ class SessionManager:
                 session.current_step = step + 1
 
             # Check if installation is complete
-            if session.current_step > 14:
+            if session.current_step > 12:
                 session.status = "completed"
                 logger.info(f"Installation {session.current_job_id} completed for {phone_number}")
 

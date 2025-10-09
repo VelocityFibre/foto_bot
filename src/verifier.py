@@ -131,14 +131,24 @@ class FiberInstallationVerifier:
                     result_text = result_text.replace('```json', '').replace('```', '').strip()
                 result_json = json.loads(result_text)
 
+                # Extract values from AI response
+                score = min(max(result_json.get('score', 0), 0), 10)  # Clamp 0-10
+                confidence = min(max(result_json.get('confidence', 0), 0), 1)  # Clamp 0-1
+                issues = result_json.get('issues', [])
+                recommendation = result_json.get('recommendation', '')
+                
+                # Apply strictness threshold - this overrides the AI's raw "passed" decision
+                # The final pass/fail is based on score vs. our configured threshold
+                passed = score >= Config.PASSING_SCORE_THRESHOLD
+                
                 return VerificationResult(
                     step=step_number,
                     step_name=self._get_step_name(step_number),
-                    passed=result_json.get('passed', False),
-                    score=min(max(result_json.get('score', 0), 0), 10),  # Clamp 0-10
-                    issues=result_json.get('issues', []),
-                    confidence=min(max(result_json.get('confidence', 0), 0), 1),  # Clamp 0-1
-                    recommendation=result_json.get('recommendation', '')
+                    passed=passed,
+                    score=score,
+                    issues=issues,
+                    confidence=confidence,
+                    recommendation=recommendation
                 )
 
             except json.JSONDecodeError:
@@ -168,17 +178,23 @@ class FiberInstallationVerifier:
         passed_keywords = ['pass', 'good', 'excellent', 'proper', 'correct']
         failed_keywords = ['fail', 'issue', 'problem', 'error', 'missing', 'blurry']
 
-        passed = any(keyword in text_lower for keyword in passed_keywords)
-        failed = any(keyword in text_lower for keyword in failed_keywords)
+        ai_suggests_pass = any(keyword in text_lower for keyword in passed_keywords)
+        ai_suggests_fail = any(keyword in text_lower for keyword in failed_keywords)
 
         # Default to failed if uncertain
-        passed = passed and not failed
+        ai_suggests_pass = ai_suggests_pass and not ai_suggests_fail
+        
+        # Estimate score based on AI suggestion
+        estimated_score = 8 if ai_suggests_pass else 4
+        
+        # Apply strictness threshold like we do for JSON responses
+        passed = estimated_score >= Config.PASSING_SCORE_THRESHOLD
 
         return VerificationResult(
             step=step_number,
             step_name=self._get_step_name(step_number),
             passed=passed,
-            score=8 if passed else 4,
+            score=estimated_score,
             issues=[response_text] if not passed else [],
             confidence=0.5,  # Lower confidence for text parsing
             recommendation=response_text if not passed else "Photo looks good!"

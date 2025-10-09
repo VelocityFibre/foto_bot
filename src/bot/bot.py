@@ -173,25 +173,29 @@ class FiberInstallationBot:
             )
         
         elif 1 <= session.current_step <= 12:  # Photo steps
-            # Skip current photo step
-            step_name = STEP_NAMES.get(session.current_step, f"Step {session.current_step}")
+            # Store current step info BEFORE completing
+            current_step_number = session.current_step
+            step_name = STEP_NAMES.get(current_step_number, f"Step {current_step_number}")
             
             # Mark step as completed with skip indicator
-            self.session_manager.complete_step(from_number, session.current_step, "SKIPPED_FOR_TESTING")
+            self.session_manager.complete_step(from_number, current_step_number, "SKIPPED_FOR_TESTING")
             
-            next_step = session.current_step + 1
+            # Get updated session after completion
+            updated_session = self.session_manager.get_session(from_number)
+            
+            next_step = updated_session.current_step
             if next_step <= 12:
                 next_name = STEP_NAMES.get(next_step, f"Step {next_step}")
                 return (
-                    f"⚠️ *Step {session.current_step}: {step_name} - SKIPPED* (Admin)\n\n"
-                    f"📊 Progress: {len(session.completed_steps)}/12 steps\n\n"
+                    f"⚠️ *Step {current_step_number}: {step_name} - SKIPPED* (Admin)\n\n"
+                    f"📊 Progress: {len(updated_session.completed_steps)}/12 steps\n\n"
                     f"📷 *Next Step: {next_name}*\n"
                     f"{STEP_REQUIREMENTS.get(next_step, 'Please send photo for this step.')}\n\n"
                     f"⚠️ Note: Step was skipped for testing purposes"
                 )
             else:
                 return (
-                    f"⚠️ *Step {session.current_step}: {step_name} - SKIPPED* (Admin)\n\n"
+                    f"⚠️ *Step {current_step_number}: {step_name} - SKIPPED* (Admin)\n\n"
                     f"🎉 *All steps completed!*\n"
                     f"📊 Final Progress: 12/12 steps (with skips)\n"
                     f"⚠️ Installation completed with admin skips for testing"
@@ -431,11 +435,17 @@ class FiberInstallationBot:
     def _format_verification_response(self, result: VerificationResult, session) -> str:
         """Format verification result into user-friendly WhatsApp message"""
 
+        # Import Config for threshold info
+        from ..config import Config
+        
         if result.passed:
             # Success message
             emoji = "✅"
             status = "PASSED"
             response = f"{emoji} *Step {result.step}: {result.step_name} - {status}*\n\n"
+            
+            # Add score information
+            response += f"📊 *Score: {result.score:.1f}/10* (Threshold: {Config.PASSING_SCORE_THRESHOLD}/10)\n\n"
 
             # Add positive feedback
             if result.score >= 9:
@@ -462,6 +472,9 @@ class FiberInstallationBot:
             emoji = "❌"
             status = "NEEDS RETAKE"
             response = f"{emoji} *Step {result.step}: {result.step_name} - {status}*\n\n"
+            
+            # Add score information to show why it failed
+            response += f"📊 *Score: {result.score:.1f}/10* (Need: {Config.PASSING_SCORE_THRESHOLD}/10)\n\n"
 
             # Simplified issues - keep only the most important ones
             main_issues = result.issues[:3]  # Only top 3 issues
