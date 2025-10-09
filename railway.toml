@@ -1,0 +1,11 @@
+[build]
+builder = "herokuish"
+
+[deploy]
+healthcheckPath = "/health"
+healthcheckTimeout = 300
+restartPolicyType = "on_failure"
+
+[[deploy.env]]
+name = "FLASK_ENV"
+value = "production"

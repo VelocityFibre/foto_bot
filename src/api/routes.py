@@ -188,6 +188,16 @@ def register_routes(app: Flask):
             logger.error(f"Error getting config: {e}")
             return jsonify({"error": str(e)}), 500
 
+    @app.route('/health')
+    def health_check():
+        """Health check endpoint for monitoring"""
+        from datetime import datetime
+        return jsonify({
+            "status": "healthy",
+            "timestamp": datetime.now().isoformat(),
+            "service": "Fiber Photo Verification Bot"
+        })
+
     @app.route('/admin/strictness', methods=['GET', 'POST'])
     def admin_strictness():
         """Admin endpoint to view/adjust AI strictness settings"""
